@@ -1,0 +1,244 @@
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6fa;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* MENU */
+.navbar {
+    background: linear-gradient(135deg, #172b4d, #244b7a);
+    padding: 15px 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link {
+    color: #e8eef7 !important;
+    font-weight: 500;
+    margin: 0 7px;
+    transition: 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #fff !important;
+    opacity: 0.75;
+}
+
+/* CONTEÚDO */
+.container {
+    margin-top: 35px;
+    margin-bottom: 40px;
+}
+
+h1, h2, h3, h4 {
+    color: #172b4d;
+    font-weight: 700;
+}
+
+h2 {
+    margin-bottom: 25px;
+}
+
+/* CARDS */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(23, 43, 77, 0.14);
+}
+
+.card-header {
+    background-color: #244b7a;
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 15px 20px;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* BOTÕES */
+.btn {
+    border-radius: 7px;
+    padding: 9px 18px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background-color: #244b7a;
+    border-color: #244b7a;
+}
+
+.btn-primary:hover {
+    background-color: #172b4d;
+    border-color: #172b4d;
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background-color: #23865b;
+    border-color: #23865b;
+}
+
+.btn-danger {
+    background-color: #c94343;
+    border-color: #c94343;
+}
+
+.btn-warning {
+    color: #fff;
+    background-color: #d99b27;
+    border-color: #d99b27;
+}
+
+.btn-secondary {
+    background-color: #68778b;
+    border-color: #68778b;
+}
+
+/* TABELAS */
+.table {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(23, 43, 77, 0.06);
+}
+
+.table thead th {
+    background-color: #244b7a;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    padding: 13px 15px;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: #edf3fa;
+}
+
+/* FORMULÁRIOS */
+.form-group label {
+    font-weight: 600;
+    color: #34445c;
+    margin-bottom: 7px;
+}
+
+.form-control {
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+    padding: 10px 13px;
+    height: auto;
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    border-color: #477eb8;
+    box-shadow: 0 0 0 3px rgba(71, 126, 184, 0.15);
+}
+
+/* ALERTAS */
+.alert {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 18px;
+}
+
+/* PAGINAÇÃO */
+.pagination {
+    margin-top: 25px;
+    justify-content: center;
+}
+
+.page-link {
+    color: #244b7a;
+    border-radius: 5px;
+    margin: 0 3px;
+}
+
+.page-item.active .page-link {
+    background-color: #244b7a;
+    border-color: #244b7a;
+}
+
+/* LOGIN */
+.login-container {
+    max-width: 430px;
+    margin: 80px auto;
+    padding: 35px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(23, 43, 77, 0.12);
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-container .btn {
+    width: 100%;
+    padding: 12px;
+}
+
+/* RODAPÉ */
+footer {
+    background-color: #172b4d;
+    color: #e8eef7;
+    text-align: center;
+    padding: 18px;
+    margin-top: 50px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .table td, .table th {
+        padding: 9px;
+    }
+
+    .login-container {
+        margin: 40px 15px;
+        padding: 25px;
+    }
+}

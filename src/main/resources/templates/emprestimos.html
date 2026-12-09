@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>Biblioteca - Empréstimos</title>
+</head>
+
+<body>
+
+    <div class="container my-2">
+
+        <h1>Empréstimos</h1>
+
+        <a th:href="@{/emprestimos/form}"
+           class="btn btn-primary btn-sm mb-3">
+            Registrar Empréstimo
+        </a>
+
+        <table class="table table-striped table-responsive-md">
+
+            <thead>
+                <tr>
+                    <th>Livro</th>
+                    <th>Usuário</th>
+                    <th>Data do Empréstimo</th>
+                    <th>Data de Devolução</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="emprestimo : ${emprestimosList}">
+
+                    <td th:text="${emprestimo.livro.titulo}"></td>
+                    <td th:text="${emprestimo.usuario.nome}"></td>
+
+                    <td th:text="${#temporals.format(emprestimo.dataEmprestimo, 'dd/MM/yyyy')}"></td>
+
+                    <td th:text="${#temporals.format(emprestimo.dataDevolucao, 'dd/MM/yyyy')}"></td>
+
+                    <td th:text="${emprestimo.status}"></td>
+
+                    <td>
+                        <a class="btn btn-primary"
+                           th:href="@{/emprestimos/update/{id}(id=${emprestimo.id})}">
+                            Alterar
+                        </a>
+
+                        <a class="btn btn-danger"
+                           th:href="@{/emprestimos/delete/{id}(id=${emprestimo.id})}"
+                           onclick="return confirm('Deseja realmente excluir este empréstimo?')">
+                            Excluir
+                        </a>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <a th:href="@{/}" class="btn btn-secondary">
+            Pagina Inicial
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<div th:replace="~{cabecalho :: head}"></div>
+<title>Biblioteca - Cadastro de Empréstimo</title>
+</head>
+
+<body>
+
+	<div class="container my-4">
+
+		<h1>Cadastro de Empréstimo</h1>
+
+		<form th:action="@{/emprestimos/save}" th:object="${emprestimo}"
+			method="POST">
+
+			<input type="hidden" th:field="*{id}">
+
+			<div class="form-group mb-3">
+				<label>Usuário:</label> <select class="form-control"
+					th:field="*{usuario.id}">
+
+					<option value="">Selecione um usuário</option>
+
+					<option th:each="u : ${usuariosList}" th:value="${u.id}"
+						th:text="${u.nome}"></option>
+
+				</select> <span th:if="${#fields.hasErrors('usuario')}" th:errors="*{usuario.id}" class="text-danger"></span>
+			</div>
+
+			<div class="form-group mb-3">
+				<label>Livro:</label> <select class="form-control"
+					th:field="*{livro.id}">
+
+					<option value="">Selecione um livro</option>
+
+					<option th:each="l : ${livrosList}" th:value="${l.id}"
+						th:text="${l.titulo}"></option>
+
+				</select> <span th:if="${#fields.hasErrors('livro')}" th:errors="*{livro.id}" class="text-danger"></span>
+			</div>
+
+			<div class="form-group mb-3">
+				<label>Data do Empréstimo:</label> <input type="date"
+					class="form-control" th:field="*{dataEmprestimo}"> <span
+					th:if="${#fields.hasErrors('dataEmprestimo')}"
+					th:errors="*{dataEmprestimo}" class="text-danger"></span>
+			</div>
+
+			<div class="form-group mb-3">
+				<label>Data de Devolução:</label> <input type="date"
+					class="form-control" th:field="*{dataDevolucao}"> <span
+					th:if="${#fields.hasErrors('dataDevolucao')}"
+					th:errors="*{dataDevolucao}" class="text-danger"></span>
+			</div>
+
+			<div class="form-group mb-3">
+				<label>Status:</label> <select class="form-control"
+					th:field="*{status}">
+
+					<option value="">Selecione o status</option>
+					<option value="Em andamento">Em andamento</option>
+					<option value="Devolvido">Devolvido</option>
+					<option value="Atrasado">Atrasado</option>
+
+				</select> <span th:if="${#fields.hasErrors('status')}" th:errors="*{status}"
+					class="text-danger"></span>
+			</div>
+
+			<button type="submit" class="btn btn-success">Salvar</button>
+
+			<a th:href="@{/emprestimos}" class="btn btn-secondary"> Voltar </a>
+
+		</form>
+
+	</div>
+
+</body>
+</html>

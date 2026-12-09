@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<div th:replace="~{cabecalho :: head}"></div>
+<title>Biblioteca - Página Inicial</title>
+</head>
+
+<body>
+	<div class="container my-4">
+		<form th:action="@{/logout}" method="post" class="float-right">
+			<button type="submit" class="btn btn-outline-danger">Sair</button>
+		</form>
+
+		<h1 class="text-center mb-4">Sistema de Biblioteca</h1>
+
+		<p class="text-center mb-5">Bem-vindo ao sistema de gerenciamento
+			da biblioteca. Escolha uma das opções abaixo:</p>
+
+		<div class="row">
+
+			<div class="col-md-6 mb-4">
+				<div class="card">
+					<div class="card-body text-center">
+						<h3>Livros</h3>
+						<p>Cadastre, consulte, altere e exclua livros do acervo.</p>
+						<a th:href="@{/livros}" class="btn btn-primary"> Acessar
+							Livros </a>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6 mb-4">
+				<div class="card">
+					<div class="card-body text-center">
+						<h3>Categorias</h3>
+						<p>Gerencie as categorias dos livros da biblioteca.</p>
+						<a th:href="@{/categorias}" class="btn btn-primary"> Acessar
+							Categorias </a>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6 mb-4">
+				<div class="card">
+					<div class="card-body text-center">
+						<h3>Usuários</h3>
+						<p>Cadastre e consulte os usuários da biblioteca.</p>
+						<a th:href="@{/usuarios}" class="btn btn-primary"> Acessar
+							Usuários </a>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6 mb-4">
+				<div class="card">
+					<div class="card-body text-center">
+						<h3>Empréstimos</h3>
+						<p>Registre e consulte os empréstimos de livros.</p>
+						<a th:href="@{/emprestimos}" class="btn btn-primary"> Acessar
+							Empréstimos </a>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6 mb-4">
+				<div class="card">
+					<div class="card-body text-center">
+						<h3>Funcionários</h3>
+						<p>Cadastre, consulte, altere e exclua funcionários do
+							sistema.</p>
+						<a th:href="@{/funcionarios}" class="btn btn-primary">Acessar
+							Funcionários</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</body>
+</html>

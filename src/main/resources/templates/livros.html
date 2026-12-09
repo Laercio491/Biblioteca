@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>Biblioteca - Livros</title>
+</head>
+
+<body>
+
+    <div class="container my-2">
+
+        <h1>Acervo de Livros</h1>
+
+        <a th:href="@{/livros/form}"
+           class="btn btn-primary btn-sm mb-3">
+            Adicionar Livro
+        </a>
+
+        <table class="table table-striped table-responsive-md">
+
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>ISBN</th>
+                    <th>Editora</th>
+                    <th>Ano</th>
+                    <th>Quantidade</th>
+                    <th>Categoria</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="livro : ${livrosList}">
+
+                    <td th:text="${livro.titulo}"></td>
+                    <td th:text="${livro.autor}"></td>
+                    <td th:text="${livro.isbn}"></td>
+                    <td th:text="${livro.editora}"></td>
+                    <td th:text="${livro.anoPublicacao}"></td>
+                    <td th:text="${livro.quantidade}"></td>
+                    <td th:text="${livro.categoria.nome}"></td>
+
+                    <td>
+                        <a class="btn btn-primary"
+                           th:href="@{/livros/update/{id}(id=${livro.id})}">
+                            Alterar
+                        </a>
+
+                        <a class="btn btn-danger"
+                           th:href="@{/livros/delete/{id}(id=${livro.id})}"
+                           onclick="return confirm('Deseja realmente excluir este livro?')">
+                            Excluir
+                        </a>
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+
+        <a th:href="@{/}" class="btn btn-secondary">
+            Pagina Inicial
+        </a>
+
+    </div>
+
+</body>
+</html>
